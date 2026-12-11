@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Materi pembelajaran Pemanfaatan Teori Bahasa Formal dan Automata.">
+<title>Pemanfaatan Teori Bahasa Formal & Automata</title>
+<style>
+
+:root{
+  --bg:#070b18;--surface:rgba(17,25,49,.82);--surface2:#111d3b;
+  --ink:#edf4ff;--muted:#a8b8d8;--primary:#58d9ff;--primary-dark:#238fc4;
+  --accent:#a78bfa;--line:rgba(137,178,255,.2);--soft:rgba(88,217,255,.12);
+  --shadow:0 18px 55px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:
+ radial-gradient(circle at 15% 20%,rgba(40,115,220,.22),transparent 32%),
+ radial-gradient(circle at 85% 65%,rgba(135,75,220,.18),transparent 30%),
+ linear-gradient(135deg,#070b18,#0b1430 55%,#090d1e)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.17;background-image:linear-gradient(rgba(100,170,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(100,170,255,.16) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+a{color:inherit}
+header{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(125deg,rgba(10,24,62,.96),rgba(21,56,119,.9) 58%,rgba(81,48,145,.88));color:white;padding:22px max(5vw,20px) 90px;border-bottom:1px solid rgba(110,210,255,.3)}
+header:before,header:after{content:"";position:absolute;border:1px solid rgba(107,220,255,.25);border-radius:50%;width:420px;height:420px;right:-100px;top:60px;z-index:-1;animation:orbit 22s linear infinite}
+header:after{width:560px;height:560px;right:-170px;top:-10px;border-style:dashed;animation-direction:reverse;animation-duration:36s}
+nav{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px;position:relative;z-index:2}
+.brand{font-weight:900;letter-spacing:1.4px;color:#8beaff;text-shadow:0 0 18px rgba(88,217,255,.6)}
+nav a{color:#e8edff;text-decoration:none;font-size:.92rem;margin-left:18px;transition:.25s}
+nav a:hover{color:#7ce8ff;text-shadow:0 0 12px #58d9ff}
+.hero{max-width:1120px;margin:64px auto 0;position:relative;z-index:1}
+.eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:800;color:#8beaff}
+h1{font-size:clamp(2.1rem,5vw,4.2rem);line-height:1.1;max-width:850px;margin:14px 0;background:linear-gradient(90deg,#fff,#91eaff 55%,#c4a7ff);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(88,217,255,.18))}
+.hero p{color:#d5e4ff;max-width:720px;font-size:1.08rem}
+.hero .tag{display:inline-block;margin-top:16px;margin-right:8px;padding:7px 13px;border:1px solid rgba(158,220,255,.55);border-radius:999px;color:#eafaff;font-size:.85rem;background:rgba(255,255,255,.06);backdrop-filter:blur(8px)}
+.hero .tag.identity{background:rgba(88,217,255,.13);border-color:#75e6ff;font-weight:700}
+main{max-width:1120px;margin:-42px auto 70px;padding:0 20px;position:relative}
+.intro,.card,.demo,.step{background:var(--surface);border:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+.intro{padding:25px 28px;border-radius:20px;margin-bottom:28px}
+section{scroll-margin-top:24px;margin:42px 0}
+.section-head{margin-bottom:18px}
+.section-head small{color:var(--primary);font-weight:900;letter-spacing:1.8px;text-transform:uppercase}
+h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.25;margin:5px 0 8px}
+h3{margin:0 0 8px;font-size:1.12rem;color:#f0f6ff}
+p{margin:8px 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border-radius:17px;padding:21px;position:relative;overflow:hidden;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(#58d9ff,#a78bfa);opacity:.8}
+.card:hover{transform:translateY(-7px);border-color:rgba(88,217,255,.7);box-shadow:0 22px 45px rgba(23,125,220,.18)}
+.card p{font-size:.95rem}
+.icon{width:44px;height:44px;display:grid;place-items:center;background:var(--soft);border:1px solid rgba(88,217,255,.25);border-radius:13px;font-size:1.4rem;margin-bottom:13px;box-shadow:0 0 22px rgba(88,217,255,.08)}
+.callout{background:rgba(26,155,145,.12);border:1px solid rgba(75,226,197,.3);border-left:4px solid #35d6b4;padding:17px 19px;border-radius:12px;margin:18px 0;color:#c8fff1}
+.callout strong{color:#6ff3d6}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+ul{color:var(--muted);padding-left:21px}
+li{margin:6px 0}
+.code{background:#070d1d;color:#bceeff;border:1px solid rgba(88,217,255,.2);border-radius:13px;padding:17px 19px;overflow:auto;font:.92rem/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;box-shadow:inset 0 0 25px rgba(50,140,220,.08)}
+.pill{display:inline-block;background:var(--soft);color:#8beaff;border:1px solid rgba(88,217,255,.22);padding:3px 9px;border-radius:999px;font-size:.8rem;font-weight:800;margin-bottom:9px}
+.demo{border-radius:19px;padding:23px}
+.demo label{display:block;font-weight:750;margin-bottom:7px;color:#eaf6ff}
+.demo input{width:100%;padding:13px 14px;border:1px solid rgba(137,178,255,.35);border-radius:11px;background:#080f23;color:#fff;font:inherit;outline:none;transition:.2s}
+.demo input:focus{border-color:#58d9ff;box-shadow:0 0 0 3px rgba(88,217,255,.13)}
+.demo button{margin-top:12px;background:linear-gradient(100deg,#168fc7,#6954cf);border:0;border-radius:10px;color:#fff;padding:11px 19px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 8px 22px rgba(45,135,210,.25);transition:.2s}
+.demo button:hover{transform:translateY(-2px);filter:brightness(1.15)}
+.result{margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(140,165,205,.1);border:1px solid var(--line);color:var(--ink);font-weight:700}
+.result.good{background:rgba(30,190,130,.12);border-color:rgba(30,220,150,.4);color:#80f5bd}
+.result.bad{background:rgba(240,80,90,.12);border-color:rgba(255,100,110,.4);color:#ff9ba4}
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.step{border-radius:14px;padding:17px}
+.step:before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:29px;height:29px;background:linear-gradient(135deg,#168fc7,#7655d5);color:white;border-radius:50%;font-weight:900;margin-bottom:10px;box-shadow:0 0 16px rgba(88,217,255,.25)}
+footer{text-align:center;background:#080e21;color:#dbe4ff;padding:30px 20px;border-top:1px solid var(--line)}
+footer p{color:#aabde0;font-size:.9rem}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+#scrollProgress{position:fixed;top:0;left:0;width:0;height:3px;background:linear-gradient(90deg,#58d9ff,#a78bfa);z-index:99;box-shadow:0 0 12px #58d9ff}
+.floating-orb{position:fixed;width:9px;height:9px;border-radius:50%;background:#68dfff;box-shadow:0 0 18px #58d9ff;opacity:.45;pointer-events:none;z-index:-1;animation:float 9s ease-in-out infinite}
+.floating-orb.one{top:24%;left:5%}.floating-orb.two{top:72%;right:7%;animation-delay:-3s;background:#b99aff;box-shadow:0 0 18px #a78bfa}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(22px,-35px,0)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}nav{align-items:flex-start;flex-direction:column}nav a{margin:0 14px 0 0}.hero{margin-top:42px}}
+@media(max-width:560px){.grid,.two-col,.steps{grid-template-columns:1fr}.intro{padding:21px}nav>div:last-child{display:flex;flex-wrap:wrap;gap:10px}nav a{margin:0}.hero{margin-top:35px}}
+
+</style>
+</head>
+<body>
+<div id="scrollProgress"></div><div class="floating-orb one"></div><div class="floating-orb two"></div>
+<header>
+  <nav>
+    <div class="brand">Ruang Informatika</div>
+    <div>
+      <a href="#pengertian">Pengertian</a>
+      <a href="#konsep">Konsep</a>
+      <a href="#penerapan">Penerapan</a>
+      <a href="#simulasi">Simulasi</a>
+    </div>
+  </nav>
+  <div class="hero">
+    <div class="eyebrow">Materi Teori Komputasi</div>
+    <h1>Pemanfaatan Teori Bahasa Formal dan Automata</h1>
+    <p>Memahami bagaimana aturan bahasa dan model komputasi digunakan untuk mengenali pola, memproses instruksi, serta membangun perangkat lunak.</p>
+    <span class="tag">Materi pembelajaran • Informatika</span>
+    <span class="tag identity">Nama: Muh.Muhardi • NIM: D121251082</span>
+  </div>
+</header>
+
+<main>
+  <div class="intro reveal">
+    <h2>Tujuan Pembelajaran</h2>
+    <p>Setelah mempelajari materi ini, pembaca diharapkan memahami pengertian bahasa formal dan automata, mengenali konsep dasarnya, serta mengetahui contoh pemanfaatannya dalam teknologi komputer.</p>
+  </div>
+
+  <section id="pengertian" class="reveal">
+    <div class="section-head"><small>01 • Dasar materi</small><h2>Apa itu Teori Bahasa Formal dan Automata?</h2></div>
+    <div class="two-col">
+      <article class="card">
+        <div class="icon">📘</div><h3>Teori Bahasa Formal</h3>
+        <p>Cabang ilmu komputer yang mempelajari bahasa berdasarkan aturan atau tata bahasa yang tersusun secara matematis. Bahasa formal digunakan untuk menentukan kumpulan susunan simbol yang dianggap sah.</p>
+      </article>
+      <article class="card">
+        <div class="icon">⚙️</div><h3>Teori Automata</h3>
+        <p>Ilmu yang mempelajari model mesin abstrak untuk membaca masukan, berpindah antar-keadaan, lalu menentukan apakah masukan tersebut diterima atau ditolak.</p>
+      </article>
+    </div>
+    <div class="callout"><strong>Hubungan keduanya:</strong> bahasa formal menjelaskan aturan susunan simbol, sedangkan automata menyediakan model untuk mengenali atau memproses susunan tersebut.</div>
+  </section>
+
+  <section id="konsep" class="reveal">
+    <div class="section-head"><small>02 • Konsep utama</small><h2>Konsep Dasar yang Perlu Diketahui</h2></div>
+    <div class="grid">
+      <article class="card"><span class="pill">Alfabet (Σ)</span><h3>Himpunan simbol</h3><p>Kumpulan simbol yang boleh digunakan. Contoh: Σ = {0, 1}.</p></article>
+      <article class="card"><span class="pill">String</span><h3>Rangkaian simbol</h3><p>Urutan simbol dari suatu alfabet. Contoh: 0101 merupakan string dari Σ = {0, 1}.</p></article>
+      <article class="card"><span class="pill">Bahasa (L)</span><h3>Kumpulan string</h3><p>Himpunan string yang memenuhi aturan tertentu. Contoh: semua string biner yang berakhir dengan 01.</p></article>
+      <article class="card"><span class="pill">Grammar</span><h3>Aturan pembentukan</h3><p>Aturan untuk membentuk kalimat atau string yang termasuk dalam suatu bahasa.</p></article>
+      <article class="card"><span class="pill">State</span><h3>Keadaan mesin</h3><p>Kondisi automata ketika sedang membaca masukan.</p></article>
+      <article class="card"><span class="pill">Transisi</span><h3>Perpindahan keadaan</h3><p>Perubahan state berdasarkan simbol masukan yang dibaca.</p></article>
+    </div>
+  </section>
+
+  <section id="jenis" class="reveal">
+    <div class="section-head"><small>03 • Model automata</small><h2>Jenis-Jenis Automata</h2></div>
+    <div class="grid">
+      <article class="card"><h3>Finite Automata (FA)</h3><p>Mesin dengan jumlah state terbatas. Umumnya digunakan untuk mengenali bahasa regular, misalnya pola karakter tertentu.</p></article>
+      <article class="card"><h3>Pushdown Automata (PDA)</h3><p>Automata yang memiliki memori berupa stack. Model ini dapat mengenali bahasa bebas konteks, misalnya pola tanda kurung yang berpasangan.</p></article>
+      <article class="card"><h3>Turing Machine</h3><p>Model komputasi teoretis dengan pita dan kepala baca-tulis. Digunakan untuk mempelajari batas kemampuan komputasi.</p></article>
+    </div>
+  </section>
+
+  <section id="penerapan" class="reveal">
+    <div class="section-head"><small>04 • Pemanfaatan</small><h2>Penerapan dalam Kehidupan dan Teknologi</h2><p>Konsep bahasa formal dan automata menjadi dasar bagi berbagai sistem komputasi.</p></div>
+    <div class="grid">
+      <article class="card"><div class="icon">💻</div><h3>1. Pembuatan Compiler</h3><p>Compiler menerjemahkan kode program. Analisis leksikal menggunakan pola untuk mengenali token, sedangkan analisis sintaksis memeriksa susunan token sesuai grammar bahasa pemrograman.</p></article>
+      <article class="card"><div class="icon">🔎</div><h3>2. Pencarian dan Validasi Teks</h3><p>Regular expression (regex) menggunakan konsep bahasa regular untuk mencari pola teks atau memeriksa format masukan, seperti kode pos dan nomor identitas dengan pola tertentu.</p></article>
+      <article class="card"><div class="icon">🧠</div><h3>3. Pemrosesan Bahasa Alami</h3><p>Konsep grammar membantu menjelaskan struktur kalimat. Dalam NLP, aturan dan model bahasa dapat membantu analisis susunan kata serta struktur kalimat.</p></article>
+      <article class="card"><div class="icon">🔐</div><h3>4. Protokol dan Sistem Keamanan</h3><p>Model keadaan dapat digunakan untuk menggambarkan alur komunikasi, misalnya tahapan koneksi: menunggu, terhubung, dan selesai. Model ini membantu memeriksa alur yang diizinkan.</p></article>
+      <article class="card"><div class="icon">🎮</div><h3>5. Logika Perangkat dan Game</h3><p>Finite state machine dapat mengatur perilaku berdasarkan keadaan, seperti menu, permainan berjalan, jeda, dan permainan selesai.</p></article>
+      <article class="card"><div class="icon">🧩</div><h3>6. Perancangan Sistem Digital</h3><p>Finite state machine digunakan untuk merancang rangkaian sekuensial, seperti pengendali lampu lalu lintas atau mesin penjual otomatis.</p></article>
+    </div>
+  </section>
+
+  <section id="contoh" class="reveal">
+    <div class="section-head"><small>05 • Contoh sederhana</small><h2>Contoh Bahasa: String Biner yang Berakhir dengan 01</h2></div>
+    <div class="two-col">
+      <div class="card">
+        <h3>Aturan bahasa</h3>
+        <p>Misalkan alfabetnya Σ = {0, 1}. Bahasa yang dibahas adalah kumpulan string biner yang dua simbol terakhirnya adalah 01.</p>
+        <p><strong>Contoh diterima:</strong> 01, 001, 1101, 10101.</p>
+        <p><strong>Contoh ditolak:</strong> 0, 10, 111, 010.</p>
+      </div>
+      <div class="card">
+        <h3>Gambaran cara kerja</h3>
+        <p>Automata membaca simbol satu per satu. Keadaan mesin berubah sesuai simbol yang dibaca. Setelah seluruh input selesai, mesin menerima string jika dua simbol terakhir membentuk 01.</p>
+        <div class="code">Input:  1 0 1 0 1<br>Hasil:  DITERIMA<br><br>Input:  1 1 0 0<br>Hasil:  DITOLAK</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="simulasi" class="reveal">
+    <div class="section-head"><small>06 • Coba sendiri</small><h2>Simulasi Pemeriksa String Biner</h2><p>Masukkan angka 0 dan 1. Program akan memeriksa apakah string berakhir dengan 01.</p></div>
+    <div class="demo">
+      <label for="binaryInput">Masukkan string biner</label>
+      <input id="binaryInput" type="text" placeholder="Contoh: 1101" maxlength="40" autocomplete="off">
+      <button type="button" id="checkBtn">Periksa String</button>
+      <div id="result" class="result" aria-live="polite">Hasil pemeriksaan akan muncul di sini.</div>
+    </div>
+  </section>
+
+  <section id="kesimpulan" class="reveal">
+    <div class="section-head"><small>07 • Penutup</small><h2>Kesimpulan</h2></div>
+    <div class="card">
+      <p>Teori Bahasa Formal dan Automata merupakan dasar penting dalam ilmu komputer. Bahasa formal memberikan aturan untuk membentuk susunan simbol, sedangkan automata menjadi model untuk mengenali dan memproses susunan tersebut.</p>
+      <p>Pemanfaatannya dapat ditemukan dalam pembuatan compiler, pencarian pola teks, pemrosesan bahasa, pemodelan protokol, game, dan perancangan sistem digital. Dengan mempelajari teori ini, kita dapat memahami bagaimana komputer memeriksa input dan menjalankan proses berdasarkan aturan yang telah ditentukan.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>Pemanfaatan Teori Bahasa Formal dan Automata</strong>
+  <p>Materi pembelajaran • Dibuat oleh Muh.Muhardi (NIM: D121251082)</p>
+</footer>
+
+
+<script>
+const input = document.getElementById('binaryInput');
+const result = document.getElementById('result');
+
+function checkString(){
+  const value = input.value.trim();
+  result.className = 'result';
+  if(!value){
+    result.textContent = 'Silakan masukkan string terlebih dahulu.';
+    return;
+  }
+  if(!/^[01]+$/.test(value)){
+    result.classList.add('bad');
+    result.textContent = 'Input tidak valid. Gunakan hanya simbol 0 dan 1.';
+    return;
+  }
+  if(value.endsWith('01')){
+    result.classList.add('good');
+    result.textContent = 'DITERIMA ✓ — String "' + value + '" berakhir dengan 01.';
+  }else{
+    result.classList.add('bad');
+    result.textContent = 'DITOLAK ✕ — String "' + value + '" tidak berakhir dengan 01.';
+  }
+}
+document.getElementById('checkBtn').addEventListener('click',checkString);
+input.addEventListener('keydown',e=>{if(e.key==='Enter')checkString();});
+
+// Animasi elemen muncul saat halaman digulir.
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
+document.querySelectorAll('.reveal, .card').forEach(el=>{
+  if(el.classList.contains('card')) el.classList.add('reveal');
+  revealObserver.observe(el);
+});
+
+// Garis progres membaca di bagian atas halaman.
+const progress = document.getElementById('scrollProgress');
+function updateProgress(){
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+  progress.style.width = percent + '%';
+}
+window.addEventListener('scroll',updateProgress,{passive:true});
+updateProgress();
+</script>
+
+</body>
+</html>
